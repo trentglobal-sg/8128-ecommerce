@@ -3,16 +3,19 @@ import HomePage from "./HomePage";
 import ProductPage from "./ProductPage";
 import RegisterPage from "./RegisterPage";
 import Navbar from "./Navbar";
+import "./App.css"
 
 // Route refers to one URL in your app
 // Switch can store many routes
 import { Route, Switch } from 'wouter'
+import FlashMessage from "./FlashMessage";
 
 
 export default function App() {
   return <>
 
     <Navbar />
+    <FlashMessage/>
     <Header />
 
     {/* the area of the visible component that changes depending on the url

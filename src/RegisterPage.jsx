@@ -1,6 +1,7 @@
 import { Formik, Field, Form, ErrorMessage } from "formik"
 import * as Yup from 'yup';  // import everything from the `yup` module and put them into an object named `Yup`
 import { useLocation } from "wouter";
+import { useFlashMessage } from "./FlashMessageStore";
 
 
 export default function RegisterPage() {
@@ -9,6 +10,8 @@ export default function RegisterPage() {
     // index 0 - the current URL (aka path)
     // index1 1- a function to set the URL
     const [, setLocation] = useLocation();
+
+    const {showMessage } = useFlashMessage();
 
     // store the starting values for each form element
     const initialValues = {
@@ -42,6 +45,7 @@ export default function RegisterPage() {
         setTimeout(() => {
             // tell formik that the form is done processing
             formikHelper.setSubmitting(false);
+            showMessage("Registration is successful", "success")
             setLocation('/');
         }, 2000);
 
