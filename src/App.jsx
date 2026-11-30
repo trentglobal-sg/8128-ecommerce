@@ -2,6 +2,7 @@ import Header from "./Header";
 import HomePage from "./HomePage";
 import ProductPage from "./ProductPage";
 import RegisterPage from "./RegisterPage";
+import ShoppingCart from "./ShoppingCart";
 import Navbar from "./Navbar";
 import "./App.css"
 
@@ -24,6 +25,7 @@ is the switch */}
       <Route path="/" component={HomePage} />
       <Route path="/products" component={ProductPage} />
       <Route path="/register" component={RegisterPage} />
+      <Route path="/cart" component={ShoppingCart}/>
     </Switch>
 
     <footer className="bg-dark text-white text-center py-3">

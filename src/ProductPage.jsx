@@ -1,10 +1,21 @@
 import axios from 'axios'
 import { useState, useEffect } from 'react'
 import ProductCard from './ProductCard';
+import { useCart } from './CartStore';
+import { useLocation } from 'wouter';
+import { useFlashMessage } from "./FlashMessageStore"
 
 export default function ProductPage() {
 
+    // all the hooks is better defined  first a component
+    // a hook function cannot be as part of if or while or for
     const [products, setProducts] = useState([]);
+    const [, setLocation] = useLocation();
+    const {showMessage} = useFlashMessage();
+
+    const {addToCart} = useCart();
+
+
     useEffect(() => {
         const loadData = async () => {
             const response = await axios.get('products.json');
@@ -22,6 +33,11 @@ export default function ProductPage() {
                         imageUrl={p.imageUrl}
                         name={p.name}
                         price={p.price}
+                        onAddToCart={()=>{
+                            addToCart(p);
+                            showMessage("Product added successfull", "success");
+                            setLocation("/cart");
+                        }}
                     />
                 </div>))
             }
