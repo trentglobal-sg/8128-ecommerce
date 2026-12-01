@@ -18,7 +18,8 @@ export default function ProductPage() {
 
     useEffect(() => {
         const loadData = async () => {
-            const response = await axios.get('products.json');
+            const API_URL = import.meta.env.VITE_API_URL;
+            const response = await axios.get(API_URL + '/products');
             setProducts(response.data);
         }
         loadData();

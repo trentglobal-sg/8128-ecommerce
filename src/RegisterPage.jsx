@@ -2,6 +2,7 @@ import { Formik, Field, Form, ErrorMessage } from "formik"
 import * as Yup from 'yup';  // import everything from the `yup` module and put them into an object named `Yup`
 import { useLocation } from "wouter";
 import { useFlashMessage } from "./FlashMessageStore";
+import axios from "axios";
 
 
 export default function RegisterPage() {
@@ -11,7 +12,7 @@ export default function RegisterPage() {
     // index1 1- a function to set the URL
     const [, setLocation] = useLocation();
 
-    const {showMessage } = useFlashMessage();
+    const { showMessage } = useFlashMessage();
 
     // store the starting values for each form element
     const initialValues = {
@@ -40,15 +41,24 @@ export default function RegisterPage() {
     // the function will receive two parameters
     // parameter 1 - the values of the form
     // parameter 2 - formikHelper (utlity) contains functions to change the state of the form
-    const handleSubmit = (values, formikHelper) => {
+    const handleSubmit = async (values, formikHelper) => {
         console.log(values);
-        setTimeout(() => {
-            // tell formik that the form is done processing
-            formikHelper.setSubmitting(false);
-            showMessage("Registration is successful", "success")
-            setLocation('/');
-        }, 2000);
+        // setTimeout(() => {
+        //     // tell formik that the form is done processing
+        //     formikHelper.setSubmitting(false);
+        //     showMessage("Registration is successful", "success")
+        //     setLocation('/');
+        // }, 2000);
 
+        try {
+            await axios.post(import.meta.env.VITE_API_URL + "/users/register", values);
+            showMessage("Registration is successful", "success");
+            setLocation('/')
+        } catch (error) {
+            showMessage("Unable to register. Please try again later")
+        } finally {
+            formikHelper.setSubmitting(false);
+        }
     }
 
     return <div className="container mt-5">

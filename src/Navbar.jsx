@@ -4,10 +4,12 @@ import { useState } from "react";
 // when we want to share functions across multiple components, we use hooks
 // when we call it, it will return the current URL of the web browser
 import { Link, useLocation } from "wouter";
+import { useJWT } from "./userStore";
 
 export default function Navbar() {
 
     const [showNavbar, setShowNavBar] = useState(false);
+    const { jwt } = useJWT();
 
     // get the current location (i.e the current path of the browser)
     const [location] = useLocation();
@@ -37,12 +39,23 @@ export default function Navbar() {
                     <li className="nav-item">
                         <Link className={`nav-link ${location === "/products" ? "active" : ""}`} href="/products">Products</Link>
                     </li>
-                    <li className="nav-item">
-                        <Link className={`nav-link ${location === "/register" ? "active" : ""}`} href="/register">Register</Link>
-                    </li>
+
                     <li className="nav-item">
                         <Link className={`nav-link ${location === "/cart" ? "active" : ""}`} href="/cart">Cart</Link>
                     </li>
+
+                    {!jwt && <li className="nav-item">
+                        <Link className={`nav-link ${location === "/register" ? "active" : ""}`} href="/register">Register</Link>
+                    </li>}
+                    {!jwt &&
+                        <li className="nav-item">
+                            <Link className={`nav-link ${location === "/login" ? "active" : ""}`} href="/login">Login</Link>
+                        </li>
+                    }
+                    {jwt &&
+                        <li className="nav-item">
+                            <Link className={`nav-link ${location === "/logout" ? "active" : ""}`} href="/logout">Logout</Link>
+                        </li>}
                 </ul>
             </div>
         </div>
